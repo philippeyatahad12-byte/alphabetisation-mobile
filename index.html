@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Alphabétisation Mobile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7ef;--card:#fff;--tx:#1f2a1f;--mu:#5d6b5d;--ac:#2e7d32;--ac2:#fff;--bd:#d9d2c0;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a14;--card:#1e271e;--tx:#eef3ea;--mu:#a5b3a5;--ac:#66bb6a;--ac2:#10200f;--bd:#34423a;--er:#f2928c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a14;--card:#1e271e;--tx:#eef3ea;--mu:#a5b3a5;--ac:#66bb6a;--ac2:#10200f;--bd:#34423a;--er:#f2928c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:19px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:12px;font-size:17px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;background:var(--ac);color:var(--ac2);width:100%;margin-top:12px;cursor:pointer}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.err{color:var(--er);font-size:14px;min-height:18px}
+.langs{display:flex;gap:6px;margin:8px 0}.langs button{margin:0;padding:8px;font-size:14px}
+.langs button.on{background:var(--ac);color:var(--ac2)}.langs button:not(.on){background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button{margin:0;padding:10px 4px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.grid b{font-size:26px}.grid small{font-size:12px;color:var(--mu);font-weight:400}
+.w{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd);padding:10px 0;text-align:left;background:none;color:var(--tx);border-radius:0;margin:0;border-left:0;border-right:0;border-top:0}
+.w b{font-size:20px}.w small{display:block;color:var(--mu);font-weight:400;font-size:14px}
+.mu{color:var(--mu);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--bd);padding:8px 0}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}.chk input{width:22px;height:22px}
+body.big{font-size:21px}body.big button,body.big input,body.big select{font-size:21px}body.big .w b{font-size:26px}body.big .mu,body.big .w small{font-size:17px}
+body::before{content:"";position:fixed;inset:0;background:var(--logo) center 55%/85% no-repeat;opacity:.07;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;margin:8px 0}.brand svg{width:48px;height:48px;flex:none}.brand h1{margin:0}
+.hero{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#2e7d32,#66bb6a);color:#fff;margin:8px 0}.hero svg{width:64px;height:64px;flex:none}.hero b{font-size:24px}.hi{opacity:.9}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mc{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 2px 6px rgba(0,0,0,.08);line-height:1.2;text-align:center}.mc .ic{font-size:34px}.mc small{color:var(--mu);font-weight:400}
+.alp{background:linear-gradient(135deg,#f9a825,#ffca28);color:#2b2100;font-size:19px;margin:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h3{margin:16px 0 6px}
+</style>
+<meta name="description" content="Alphabétisation des adultes : lecture, écriture, compréhension, calcul pratique, vie professionnelle et autonomie numérique.">
+<meta name="theme-color" content="#2e7d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main id="app"></main>
+<script>
+var LANGS=[["fr","Français"],["en","English"],["ff","Fulfulde"]];
+var T={
+fr:{title:"Alphabétisation Mobile",reg:"Inscription",regInfo:"Remplissez ce formulaire pour accéder aux cours.",name:"Nom et prénom",age:"Âge",sex:"Sexe (facultatif)",none:"Non précisé",m:"Masculin",f:"Féminin",phone:"Numéro de téléphone",learn:"Langue d'apprentissage souhaitée",pin:"Code PIN (4 chiffres)",pin2:"Confirmer le code PIN",submit:"Valider l'inscription",eReq:"Champ obligatoire.",eAge:"Âge entre 5 et 120.",ePhone:"Numéro invalide (ex. 6 70 12 34 56).",ePin:"Le PIN doit contenir 4 chiffres.",ePin2:"Les deux codes PIN ne correspondent pas.",login:"Connexion",welcome:"Bienvenue",enter:"Entrer",bad:"PIN incorrect.",modules:"Modules",alpha:"Mon alphabet",m_greet:"Salutations",m_nums:"Nombres de 1 à 10",m_market:"Marché et argent",m_health:"Santé et corps",m_family:"Famille et personnes",m_work:"Travail et lieux",back:"Retour",logout:"Se déconnecter",profile:"Mon profil",reset:"Effacer le profil",confirmReset:"Appuyer encore pour effacer le profil",offline:"Profil enregistré sur ce téléphone. Fonctionne hors connexion.",tap:"Touchez pour écouter.",slow:"Voix lente",noVoice:"Voix absente : installez une voix dans les réglages de synthèse vocale du téléphone.",ffNote:"Le fulfulde n'a pas de voix intégrée : la prononciation est approchée par une voix française.",extra:"Lettres propres au fulfulde et sons doubles : mb, nd, ng, nj."},
+en:{title:"Mobile Literacy",reg:"Registration",regInfo:"Fill in this form to access the courses.",name:"Full name",age:"Age",sex:"Sex (optional)",none:"Not specified",m:"Male",f:"Female",phone:"Phone number",learn:"Preferred learning language",pin:"PIN code (4 digits)",pin2:"Confirm PIN code",submit:"Complete registration",eReq:"Required field.",eAge:"Age between 5 and 120.",ePhone:"Invalid number (e.g. 6 70 12 34 56).",ePin:"PIN must be 4 digits.",ePin2:"The two PIN codes do not match.",login:"Sign in",welcome:"Welcome",enter:"Enter",bad:"Wrong PIN.",modules:"Modules",alpha:"My alphabet",m_greet:"Greetings",m_nums:"Numbers 1 to 10",m_market:"Market and money",m_health:"Health and body",m_family:"Family and people",m_work:"Work and places",back:"Back",logout:"Sign out",profile:"My profile",reset:"Delete profile",confirmReset:"Tap again to delete the profile",offline:"Profile saved on this phone. Works offline.",tap:"Tap to listen.",slow:"Slow voice",noVoice:"No voice found: install one in the phone's text-to-speech settings.",ffNote:"Fulfulde has no built-in voice: pronunciation is approximated by a French voice.",extra:"Fulfulde-specific letters and double sounds: mb, nd, ng, nj."},
+ff:{title:"Janngugol e Telefon",reg:"Winndugol innde",regInfo:"Hebbin ndee ɗerewol ngam yahde e janngugol.",name:"Innde e innde ɓiɗɗo",age:"Duuɓi",sex:"Gorko / Debbo (si a yiɗi)",none:"Alaa",m:"Gorko",f:"Debbo",phone:"Limngal telefon",learn:"Ɗemngal janngugol",pin:"Kodde PIN (limle 4)",pin2:"Tabitin kodde PIN",submit:"Tabitin winndugol",eReq:"Ɗum ina waɗi.",eAge:"Duuɓi hakkunde 5 e 120.",ePhone:"Limngal telefon wooɗa (ex. 6 70 12 34 56).",ePin:"PIN ina haani wonde limle 4.",ePin2:"Kodde PIN ɗiɗi ɗin ngaa ngoni.",login:"Naatugol",welcome:"Jaaɓaama",enter:"Naatu",bad:"PIN wooɗa.",modules:"Ɗerewol",alpha:"Alfabe am",m_greet:"Jaaraama",m_nums:"Limle 1 haa 10",m_market:"Luumo e ceede",m_health:"Cellal e ɓanndu",m_family:"Sukaaɓe e yimɓe",m_work:"Golle e nokkuuji",back:"Rutto",logout:"Yaltu",profile:"Profil am",reset:"Wiccu profil",confirmReset:"Ɓoorndu fahin ngam wiccugol",offline:"Profil ina addi e ndee telefon. Ina huwa bannda internet.",tap:"Ñaamu ngam nanugol.",slow:"Daande ɓuuɓɗe",noVoice:"Daande walaa: ɗon e telefon.",ffNote:"Fulfulde walaa daande; ɓe kuutinii daande farayse.",extra:"Ɗemngal Pulaar: mb, nd, ng, nj."}
+};
+Object.assign(T.fr,{step:"Étape",of:"sur",cont:"Continuer",prev:"Précédent",s1:"Vos informations",s2:"Votre âge",s3:"Sécurité",s4:"Vos préférences",birth:"Date de naissance",eBirth:"Date invalide. Exemple : 15/03/1960.",eMin:"Cette plateforme est réservée aux adultes âgés de 45 ans et plus.",minNote:"Plateforme destinée aux adultes à partir de 45 ans.",secInfo:"Protégez votre argent : ne donnez jamais votre code PIN ni vos codes Mobile Money à personne, même à quelqu'un qui dit venir d'une banque ou de l'application. Personne n'a le droit de vous les demander.",secOk:"J'ai compris",eSec:"Cochez pour continuer.",ePinWeak:"Code trop simple (évitez 1111 ou 1234).",prefInfo:"Choisissez au moins un module qui vous intéresse. Ils seront proposés en premier.",ePref:"Choisissez au moins un module.",forYou:"Pour vous",general:"Modules généraux",lock:"Trop d'essais. Réessayez dans {n} min.",chooseLvl:"Choisissez le niveau du quiz",lv0:"Facile",lv1:"Difficile",lv2:"Expert",lvd0:"Le mot est affiché · 4 choix",lvd1:"Le sens est affiché · 4 mots au choix",lvd2:"Écoute seulement · 6 choix",passed:"Niveau validé (70 % ou plus).",notyet:"Pas encore validé : il faut 70 %.",listen:"Écouter",bigtxt:"Grands caractères"});
+Object.assign(T.en,{step:"Step",of:"of",cont:"Continue",prev:"Back",s1:"Your details",s2:"Your age",s3:"Security",s4:"Your preferences",birth:"Date of birth",eBirth:"Invalid date. Example: 15/03/1960.",eMin:"This platform is intended for adults aged 45 and over.",minNote:"Platform intended for adults aged 45 and over.",secInfo:"Protect your money: never give your PIN or Mobile Money codes to anyone, even someone claiming to be from a bank or this app. Nobody is allowed to ask for them.",secOk:"I understand",eSec:"Tick to continue.",ePinWeak:"PIN too simple (avoid 1111 or 1234).",prefInfo:"Choose at least one module you are interested in. They will be shown first.",ePref:"Choose at least one module.",forYou:"For you",general:"General modules",lock:"Too many attempts. Try again in {n} min.",chooseLvl:"Choose the quiz level",lv0:"Easy",lv1:"Hard",lv2:"Expert",lvd0:"Word shown · 4 choices",lvd1:"Meaning shown · pick the word",lvd2:"Listening only · 6 choices",passed:"Level passed (70% or more).",notyet:"Not passed yet: 70% needed.",listen:"Listen",bigtxt:"Large text"});
+Object.assign(T.fr,{birthHint:"Écrivez seulement les chiffres : jour, mois, année (ex. 15031960). Les barres « / » se mettent toutes seules.",hello:"Bonjour",chLang:"Changer de langue",chooseLang:"Choisissez votre langue",langInfo:"Cette langue sera utilisée pour les cours, les exercices et les quiz.",lessons:"Leçons",lesson:"Leçon",readAll:"Lire toute la leçon",readQ:"Lire la question",time:"environ",min:"min",rec:"Temps conseillé",youAns:"Votre réponse",ex1:"Exercices",ex2:"Exercices de renforcement",quizL:"Quiz de la leçon",corr:"Correction",typeQ:"Écrivez le mot (les accents ne comptent pas)",validate:"Valider",good:"Bravo !",wrong:"Pas tout à fait. Bonne réponse :",needWords:"Pas assez de mots dans cette langue pour cette leçon.",toLesson:"Retour à la leçon",course:"Cours : écoutez et lisez les mots"});
+Object.assign(T.en,{birthHint:"Type the digits only: day, month, year (e.g. 15031960). The slashes are added for you.",hello:"Hello",chLang:"Change language",chooseLang:"Choose your language",langInfo:"This language will be used for lessons, exercises and quizzes.",lessons:"Lessons",lesson:"Lesson",readAll:"Read the whole lesson",readQ:"Read the question",time:"about",min:"min",rec:"Suggested time",youAns:"Your answer",ex1:"Exercises",ex2:"Practice exercises",quizL:"Lesson quiz",corr:"Corrections",typeQ:"Write the word (accents do not matter)",validate:"Check",good:"Well done!",wrong:"Not quite. Correct answer:",needWords:"Not enough words in this language for this lesson.",toLesson:"Back to the lesson",course:"Course: listen and read the words"});
+Object.assign(T.fr,{secInfo:"🔒 Votre code secret n’appartient qu’à vous : ne le communiquez à personne, ni à un proche, ni à un inconnu, ni à quelqu’un qui dit venir de l’application. Personne n’a le droit de vous le demander.",pin:"Code secret (6 à 8 caractères)",pin2:"Confirmer le code secret",pinL:"Code secret",pinRule:"Mélangez des lettres et des chiffres (6 à 8 caractères, sans accent ni espace). Un code facile comme 123456, abcdef ou 111111 est refusé.",ePin:"Le code doit avoir 6 à 8 caractères, avec au moins une lettre et un chiffre.",ePinWeak:"Code trop facile. Évitez les suites (1234, abcd), les répétitions (1111) et les mots courants.",ePin2:"Les deux codes ne correspondent pas.",bad:"Code secret incorrect.",selAll:"Tout sélectionner"});
+Object.assign(T.en,{secInfo:"🔒 Your secret code belongs to you alone: never share it with anyone, not a relative, not a stranger, not someone claiming to be from the app. Nobody is allowed to ask for it.",pin:"Secret code (6 to 8 characters)",pin2:"Confirm the secret code",pinL:"Secret code",pinRule:"Mix letters and digits (6 to 8 characters, no accents or spaces). An easy code like 123456, abcdef or 111111 is refused.",ePin:"The code must have 6 to 8 characters, with at least one letter and one digit.",ePinWeak:"Code too easy. Avoid sequences (1234, abcd), repeats (1111) and common words.",ePin2:"The two codes do not match.",bad:"Wrong secret code.",selAll:"Select all"});
+var ALPHA={
+fr:{L:"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z é è ê à ç".split(" "),X:"ami,banane,café,dent,école,farine,gare,huile,île,jour,kilo,lait,marché,nom,or,pain,quartier,route,sac,temps,usine,village,wagon,taxi,yaourt,zéro,été,père,fête,là,garçon".split(",")},
+en:{L:"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z".split(" "),X:"apple,bread,cat,dog,egg,fish,gate,house,ink,job,key,lamp,market,name,oil,pen,queen,road,sun,time,uncle,village,water,box,year,zero".split(",")},
+ff:{L:"a b ɓ c d ɗ e f g h i j k l m n ŋ ɲ o p r s t u w y ƴ ʼ".split(" "),X:["ardo","baaba","ɓiɗɗo","cuuɗi","debbo","ɗiɗi","","","gorko","hoore","inna","jungo","kosam","lekki","mawɗo","nama","","","","puccu","rewɓe","suudu","tati","","wuro","yitere","ƴiiƴam",""]}
+};
+var NUMS={fr:["un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"],en:["one","two","three","four","five","six","seven","eight","nine","ten"],ff:["go'o","ɗiɗi","tati","nay","jowi","jeegom","jeeɗiɗi","jeetati","jeenay","sappo"]};
+var DATA=[
+"m_greet#Salutations et politesse|Greetings and manners|Jaaraama#Se saluer|Greeting=Bonjour|Good morning|Jam waali;Bonsoir|Good evening;Bonne nuit|Good night;Salut|Hi;Bienvenue|Welcome|Jaaɓaama;Au revoir|Goodbye;À demain|See you tomorrow;Comment allez-vous ?|How are you?|A wartii jam?;Je vais bien|I am fine|Jam tan@Politesse|Manners=Merci|Thank you|A jaaraama;Merci beaucoup|Thank you very much;S'il vous plaît|Please|Mi tinna ma;Excusez-moi|Excuse me;Pardon|Sorry;De rien|You are welcome;Oui|Yes|Eey;Non|No|Alaa;D'accord|Okay;Félicitations|Congratulations@Se présenter|Introducing yourself=Je m'appelle|My name is|Innde am;Quel est votre nom ?|What is your name?;J'habite à Garoua|I live in Garoua;Enchanté|Nice to meet you;Je viens de|I come from;Je travaille|I work;Quel âge avez-vous ?|How old are you?;Je parle|I speak;Parlez-vous français ?|Do you speak French?;Répétez, s'il vous plaît|Please repeat",
+"m_family#Famille et personnes|Family and people|Sukaaɓe e yimɓe#Parents proches|Close family=Père|Father|Baaba;Mère|Mother|Inna;Enfant|Child|Ɓiɗɗo;Enfants|Children|Ɓiɓɓe;Fils|Son|Ɓiɗɗo gorko;Fille|Daughter|Ɓiɗɗo debbo;Frère|Brother;Sœur|Sister;Bébé|Baby;Jumeaux|Twins@Famille élargie|Extended family=Grand-père|Grandfather;Grand-mère|Grandmother;Oncle|Uncle;Tante|Aunt;Cousin|Cousin (male);Cousine|Cousin (female);Neveu|Nephew;Nièce|Niece;Petit-fils|Grandson;Petite-fille|Granddaughter;Beau-père|Father-in-law;Belle-mère|Mother-in-law@Mariage et foyer|Marriage and home=Mari|Husband;Épouse|Wife;Mariage|Wedding;Fiancé|Fiancé;Veuve|Widow;Famille|Family;Chef de famille|Head of household|Jom suudu;Aîné|Elder|Mawɗo;Cadet|Younger sibling;Orphelin|Orphan@Communauté|Community=Ami|Friend|Giɗo;Voisin|Neighbour;Chef du village|Village chief|Lamɗo;Homme|Man|Gorko;Femme|Woman|Debbo;Jeune garçon|Boy|Suka;Jeune fille|Girl;Vieillard|Old person;Étranger|Stranger;Invité|Guest;Collègue|Colleague;Patron|Boss",
+"m_body#Corps humain|Human body|Ɓanndu#Tête et visage|Head and face=Tête|Head|Hoore;Visage|Face;Œil|Eye|Yitere;Oreille|Ear|Nowru;Bouche|Mouth|Hunduko;Nez|Nose;Dent|Tooth;Langue|Tongue|Ɗemngal;Cheveux|Hair;Front|Forehead;Cou|Neck@Tronc|Trunk=Corps|Body|Ɓanndu;Ventre|Belly|Reedu;Dos|Back|Ɓaawo;Cœur|Heart|Ɓernde;Poitrine|Chest;Épaule|Shoulder;Sang|Blood|Ƴiiƴam;Peau|Skin;Os|Bone@Bras et jambes|Arms and legs=Main|Hand|Jungo;Bras|Arm;Doigt|Finger;Pied|Foot|Koyngal;Jambe|Leg;Genou|Knee;Coude|Elbow;Ongle|Nail",
+"m_health#Santé|Health|Cellal#Maladies|Illnesses=Santé|Health|Cellal;Maladie|Illness|Nyawu;Fièvre|Fever;Paludisme|Malaria;Toux|Cough;Diarrhée|Diarrhoea;Choléra|Cholera;Tension|High blood pressure;Diabète|Diabetes;Douleur|Pain@Soins|Care=Médicament|Medicine|Lekki;Hôpital|Hospital|Sibitaar;Docteur|Doctor;Infirmier|Nurse;Pharmacie|Pharmacy;Ordonnance|Prescription;Vaccin|Vaccine;Consultation|Consultation;Injection|Injection;Ambulance|Ambulance@Prévention|Prevention=Se laver les mains|Wash your hands;Eau potable|Clean water;Moustiquaire|Mosquito net;Propre|Clean;Sale|Dirty;Manger équilibré|Eat a balanced diet;Dormir assez|Sleep enough;Faire du sport|Exercise;Femme enceinte|Pregnant woman;Planning familial|Family planning",
+"m_food#Nourriture|Food|Nyaamdu#Boissons et laitages|Drinks and dairy=Eau|Water|Ndiyam;Lait|Milk|Kosam;Lait caillé|Curdled milk|Pendidam;Thé|Tea;Café|Coffee;Jus|Juice@Céréales et plats|Staples and dishes=Mil|Millet|Gawri;Riz|Rice;Maïs|Maize;Pain|Bread;Sorgho|Sorghum;Couscous|Couscous;Bouillie|Porridge;Sauce|Sauce;Soupe|Soup;Beignet|Fritter@Viandes, huile et épices|Meat, oil and spices=Nourriture|Food|Nyaamdu;Huile|Oil|Nebbam;Viande|Meat|Nama;Poisson|Fish;Œuf|Egg;Sel|Salt;Sucre|Sugar;Piment|Chili;Ail|Garlic;Beurre|Butter",
+"m_market#Marché et argent|Market and money|Luumo e ceede#Acheter et vendre|Buying and selling=Argent|Money|Ceede;Marché|Market|Luumo;Acheter|To buy|Soodugo;Vendre|To sell|Yeeyugo;Payer|To pay|Yoɓugo;Vendeur|Seller|Yeeyoowo;Acheteur|Buyer|Sooɗoowo;Prix|Price;Cher|Expensive;Pas cher|Cheap;Combien ça coûte ?|How much is it?;Monnaie|Change;Boutique|Shop;Cadeau|Gift;Dette|Debt@Au marché|At the market=Tomate|Tomato;Oignon|Onion;Pomme de terre|Potato;Haricot|Beans;Arachide|Groundnut;Mangue|Mango;Banane|Banana;Orange|Orange;Tissu|Cloth;Chaussures|Shoes;Balance|Scale;Sac|Bag@Argent et chiffres|Money and numbers=Franc CFA|CFA franc;Billet|Banknote;Pièce|Coin;Épargne|Savings;Prêt|Loan;Tontine|Tontine;Bénéfice|Profit;Perte|Loss;Facture|Invoice;Reçu|Receipt;Compter|To count;Gratuit|Free",
+"m_time#Temps et jours|Time and days|#Jours de la semaine|Days of the week=Lundi|Monday|Altine;Mardi|Tuesday|Talaata;Mercredi|Wednesday|Alarba;Jeudi|Thursday|Alkamiisa;Vendredi|Friday|Aljumaa;Samedi|Saturday|Asawaa;Dimanche|Sunday|Alhadi@Moments|Moments=Aujourd'hui|Today|Hande;Demain|Tomorrow|Janngo;Hier|Yesterday|Hanki;Jour|Day|Nyalaade;Matin|Morning|Fajiri;Soir|Evening;Nuit|Night;Midi|Noon;Maintenant|Now;Bientôt|Soon;Toujours|Always;Jamais|Never@Calendrier|Calendar=Année|Year|Hitaande;Semaine|Week;Mois|Month;Saison sèche|Dry season;Saison des pluies|Rainy season;Heure|Hour;Minute|Minute;Date|Date;Anniversaire|Birthday;Fête|Celebration",
+"m_colors#Couleurs|Colours|#Couleurs|Colours=Blanc|White|Daneejo;Noir|Black|Baleejo;Rouge|Red|Bodeejo;Vert|Green;Bleu|Blue;Jaune|Yellow;Marron|Brown;Gris|Grey;Rose|Pink;Clair|Light;Foncé|Dark",
+"m_places#Lieux du village et de la ville|Places|Nokkuuji#Village et quartier|Village and neighbourhood=Maison|House|Suudu;Village|Village|Wuro;Route|Road|Laawol;Champ|Field|Ngesa;Rivière|River|Maayo;Puits|Well;Marché|Market|Luumo;Palais du lamido|Lamido's palace|Suudu lamɗo;Concession|Compound;Carrefour|Crossroads@Services publics|Public services=École|School|Janngirde;Hôpital|Hospital|Sibitaar;Mosquée|Mosque|Misiide;Église|Church;Mairie|Town hall;Commissariat|Police station;Poste|Post office;Banque|Bank;Tribunal|Court;Préfecture|Prefecture;Bureau|Office;Gare routière|Bus station",
+"m_nature#Nature et météo|Nature and weather|#Ciel et météo|Sky and weather=Soleil|Sun|Naange;Pluie|Rain|Toɓo;Lune|Moon|Lewru;Étoile|Star|Hoodere;Ciel|Sky|Kammu;Vent|Wind;Nuage|Cloud;Chaleur|Heat;Froid|Cold;Orage|Storm;Harmattan|Harmattan@Terre et eau|Land and water=Terre|Land|Leydi;Feu|Fire|Yiite;Arbre|Tree|Lekki;Montagne|Mountain|Hoseere;Brousse|Bush|Ladde;Sable|Sand;Pierre|Stone;Herbe|Grass;Forêt|Forest;Fleur|Flower;Feuille|Leaf;Racine|Root",
+"m_animals#Animaux et bétail|Animals and livestock|#Bétail|Livestock=Vache|Cow|Nagge;Mouton|Sheep|Mbaalu;Chèvre|Goat|Mbeewa;Cheval|Horse|Puccu;Chameau|Camel|Ngelooba;Bétail|Livestock|Jawdi;Âne|Donkey;Taureau|Bull;Veau|Calf@Maison et brousse|Home and wild=Poule|Hen|Gertogal;Chien|Dog|Rawaandu;Chat|Cat;Oiseau|Bird;Poisson|Fish;Lion|Lion;Éléphant|Elephant;Singe|Monkey;Serpent|Snake;Hippopotame|Hippo",
+"m_actions#Actions du quotidien|Daily actions|Golle#Verbes de base|Basic verbs=Manger|To eat|Ñaamugo;Boire|To drink|Yarugo;Aller|To go|Yahugo;Venir|To come|Arugo;Voir|To see|Yiʼugo;Entendre|To hear|Nanugo;Parler|To speak|Wolwugo;Dormir|To sleep;Marcher|To walk;Courir|To run;S'asseoir|To sit@Apprendre et travailler|Learning and working=Lire|To read|Janngugo;Écrire|To write|Winndugo;Comprendre|To understand|Faamugo;Travailler|To work|Gollugo;Donner|To give|Hokkugo;Apprendre|To learn;Prendre|To take;Aider|To help;Demander|To ask;Répondre|To answer;Oublier|To forget;Se souvenir|To remember",
+"m_questions#Questions et phrases utiles|Questions and useful phrases|#Mots interrogatifs|Question words=Quoi ?|What?|Ɗume?;Où ?|Where?|Hoto?;Quand ?|When?|Ndey?;Pourquoi ?|Why?|Ngam ɗume?;Comment ?|How?|Noy?;Combien ?|How many?|Noogay?;Qui ?|Who?;Lequel ?|Which?@Phrases utiles|Useful phrases=Je veux|I want|Mi yiɗi;Je ne comprends pas|I don't understand;Aidez-moi|Help me;Parlez lentement|Speak slowly;Où est... ?|Where is...?;Je suis perdu|I am lost;J'ai faim|I am hungry;J'ai soif|I am thirsty;Je suis malade|I am sick;Combien de temps ?|How long?",
+"m_work#Métiers et travail|Jobs and work|#Métiers|Jobs=Agriculteur|Farmer;Éleveur|Herder;Commerçant|Trader;Enseignant|Teacher;Médecin|Doctor;Chauffeur|Driver;Maçon|Mason;Couturier|Tailor;Mécanicien|Mechanic;Forgeron|Blacksmith;Pêcheur|Fisherman;Policier|Police officer@Au travail|At work=Travail|Work|Golle;Salaire|Salary;Employé|Employee;Contrat|Contract;Outil|Tool;Équipe|Team;Horaire|Schedule;Congé|Leave;Retraite|Retirement;Entreprise|Company",
+"m_agri#Agriculture et élevage|Farming and herding|#Cultures|Crops=Champ|Field|Ngesa;Semence|Seed;Récolte|Harvest;Engrais|Fertiliser;Coton|Cotton;Houe|Hoe;Charrue|Plough;Arrosage|Watering;Jachère|Fallow land;Grenier|Granary@Élevage|Herding=Troupeau|Herd;Pâturage|Pasture;Berger|Shepherd;Abreuvoir|Water trough;Vaccination du bétail|Livestock vaccination;Enclos|Pen;Fumier|Manure;Transhumance|Seasonal migration",
+"m_transport#Transport et déplacements|Transport and travel|#Véhicules|Vehicles=Voiture|Car|Oto;Moto|Motorbike|Moto;Vélo|Bicycle;Bus|Bus;Camion|Truck;Taxi|Taxi;Pirogue|Canoe;Avion|Plane;Train|Train;Charrette|Cart@Voyager|Travelling=Billet|Ticket;Voyage|Trip;Arrêt|Stop;Bagage|Luggage;Carburant|Fuel;Panne|Breakdown;Casque|Helmet;Ceinture|Seat belt;Gauche|Left;Droite|Right;Tout droit|Straight ahead",
+"m_phone#Téléphone et technologie|Phone and technology|#Le téléphone|The phone=Téléphone|Phone;Appeler|To call;Message|Message;Numéro|Number;Batterie|Battery;Chargeur|Charger;Écran|Screen;Réseau|Network;Recharge|Airtime top-up;Forfait|Data plan;Mot de passe|Password@Argent mobile|Mobile money=Mobile Money|Mobile money;Envoyer de l'argent|Send money;Retirer|Withdraw;Code PIN|PIN code;Solde|Balance;Agent|Agent;Arnaque|Scam;Ne jamais donner son code|Never share your PIN;Vérifier le numéro|Check the number",
+"m_admin#Papiers et administration|Papers and administration|#Documents|Documents=Carte d'identité|ID card;Acte de naissance|Birth certificate;Passeport|Passport;Permis de conduire|Driving licence;Carte d'électeur|Voter card;Certificat de mariage|Marriage certificate;Photo d'identité|ID photo;Signature|Signature;Formulaire|Form;Copie|Copy@Démarches|Procedures=Déclarer une naissance|Register a birth;Remplir|To fill in;Impôt|Tax;Amende|Fine;Rendez-vous|Appointment;File d'attente|Queue;Dossier|File;Autorisation|Permit;Mairie|Town hall;Guichet|Counter",
+"m_citizen#Vie sociale et citoyenneté|Community life and citizenship|#Communauté|Community=Réunion|Meeting;Association|Association;Entraide|Mutual help;Cotisation|Contribution;Funérailles|Funeral;Condoléances|Condolences;Baptême|Baptism;Tabaski|Tabaski;Ramadan|Ramadan;Noël|Christmas@Droits et devoirs|Rights and duties=Paix|Peace|Jam;Droit|Right;Devoir|Duty;Loi|Law;Vote|Vote;Élection|Election;Respect|Respect;Justice|Justice;Liberté|Freedom;Égalité|Equality",
+"m_urgence#Sécurité et urgences|Safety and emergencies|#Urgences|Emergencies=Au secours !|Help!;Au feu !|Fire!;Accident|Accident;Voleur|Thief;Danger|Danger;Police|Police;Pompiers|Firefighters;Ambulance|Ambulance;Appeler à l'aide|Call for help;Je suis blessé|I am injured@Prévention|Prevention=Attention|Careful;Interdit|Forbidden;Sortie|Exit;Entrée|Entrance;Sortie de secours|Emergency exit;Trousse de secours|First aid kit;Éteindre le feu|Put out the fire;Numéro d'urgence|Emergency number"
+,
+
+"m_readwrite#Lecture et écriture fonctionnelles|Practical reading and writing|Janngugol e winndugol#Construire des phrases|Building sentences=Je remplis le formulaire|I fill in the form|Mi hebbin ɗerewol;Je lis une consigne|I read an instruction|Mi jannga tinndinoore;Je recopie une adresse|I copy an address;Je rédige une phrase complète|I write a complete sentence;Je mets une majuscule|I use a capital letter;Je termine par un point|I end with a full stop;Je relis mon texte|I reread my text;Je corrige une faute|I correct a mistake;Je sépare les mots|I separate the words;Je construis un paragraphe|I build a paragraph@Lire des documents courants|Reading everyday documents=Une affiche d'information|An information poster;Un avis de réunion|A meeting notice;Une facture d'électricité|An electricity bill;Un reçu de paiement|A payment receipt;Une ordonnance médicale|A medical prescription;Un horaire de transport|A transport timetable;Un contrat de travail|An employment contract;Une lettre administrative|An administrative letter;Une annonce d'emploi|A job advertisement;Un règlement intérieur|Internal rules@Écrire pour agir|Writing to take action=Écrire une demande|To write a request;Rédiger une réclamation|To write a complaint;Remplir une fiche|To complete a form;Écrire un message clair|To write a clear message;Préciser la date et le lieu|To specify date and place;Indiquer son identité|To state one's identity;Signer un document|To sign a document;Joindre une pièce justificative|To attach a supporting document;Classer ses papiers|To organise one's papers;Conserver une copie|To keep a copy",
+"m_text#Compréhension et expression|Reading comprehension and expression|Faamde e haalde#Comprendre un texte|Understanding a text=Le sujet principal|The main topic;L'idée essentielle|The main idea;Une information précise|A specific piece of information;Le titre du texte|The title of the text;Le paragraphe|The paragraph;Le personnage principal|The main character;Le lieu de l'action|The place of the action;La cause|The cause;La conséquence|The consequence;La conclusion|The conclusion@Analyser une situation|Analysing a situation=Le problème posé|The problem raised;Les faits observés|The observed facts;Les personnes concernées|The people involved;Les informations utiles|The useful information;Une preuve|Evidence;Un argument|An argument;Un avis personnel|A personal opinion;Une comparaison|A comparison;Une solution possible|A possible solution;Une décision justifiée|A justified decision@S'exprimer clairement|Expressing oneself clearly=Présenter son opinion|To present one's opinion;Expliquer son choix|To explain one's choice;Donner un exemple|To give an example;Résumer un document|To summarise a document;Reformuler une phrase|To rephrase a sentence;Poser une question précise|To ask a precise question;Respecter l'ordre des idées|To follow the order of ideas;Relier deux idées|To connect two ideas;Distinguer un fait d'une opinion|To distinguish fact from opinion;Conclure un exposé|To conclude a presentation",
+"m_calc#Calcul pratique et gestion du budget|Practical maths and budgeting|Limle e teeltagol ceede#Calculer les dépenses|Calculating expenses=Le prix unitaire|The unit price;La quantité achetée|The quantity purchased;Le montant total|The total amount;La monnaie à rendre|The change to give;Le coût du transport|The transport cost;La dépense quotidienne|The daily expense;La dépense mensuelle|The monthly expense;Le revenu|The income;Le reste disponible|The remaining balance;Le budget familial|The household budget@Mesures et opérations|Measures and operations=Additionner deux montants|To add two amounts;Soustraire une dépense|To subtract an expense;Multiplier un prix|To multiply a price;Partager équitablement|To share equally;Peser un sac|To weigh a bag;Mesurer une longueur|To measure a length;Calculer une durée|To calculate a duration;Convertir des kilogrammes|To convert kilograms;Calculer un pourcentage|To calculate a percentage;Vérifier un résultat|To check a result@Préparer un budget|Preparing a budget=Noter les revenus|To record income;Lister les dépenses fixes|To list fixed expenses;Prévoir les dépenses variables|To plan variable expenses;Réserver une épargne|To set aside savings;Éviter les dépenses inutiles|To avoid unnecessary spending;Comparer deux prix|To compare two prices;Calculer un bénéfice|To calculate a profit;Calculer une perte|To calculate a loss;Faire le bilan du mois|To review the month;Prévoir le mois suivant|To plan the next month",
+"m_prof#Communication et insertion professionnelle|Workplace communication and employment|Wolde e golle#Chercher un emploi|Looking for a job=Une offre d'emploi|A job offer;Un curriculum vitae|A curriculum vitae;Une lettre de motivation|A cover letter;Une expérience professionnelle|Work experience;Une compétence|A skill;Une formation|Training;Une référence professionnelle|A professional reference;Un entretien d'embauche|A job interview;Une candidature|An application;Une disponibilité|Availability@Communiquer au travail|Communicating at work=Prendre une consigne|To receive an instruction;Demander une précision|To ask for clarification;Signaler un retard|To report a delay;Présenter un compte rendu|To present a report;Respecter un délai|To meet a deadline;Travailler en équipe|To work in a team;Proposer une solution|To suggest a solution;Prévenir son responsable|To inform one's supervisor;Rédiger un rapport simple|To write a simple report;Respecter les règles de sécurité|To follow safety rules@Préparer son avenir|Planning one's future=Identifier ses compétences|To identify one's skills;Décrire son expérience|To describe one's experience;Fixer un objectif|To set a goal;Organiser son temps|To organise one's time;Développer une compétence|To develop a skill;Demander une formation|To request training;Créer un réseau professionnel|To build a professional network;Préparer un entretien|To prepare for an interview;Négocier une condition|To negotiate a condition;Faire le bilan de son parcours|To review one's career path",
+"m_digital#Autonomie numérique et téléphone|Digital skills and smartphone use|Kuutoragol telefon e dijitaal#Utiliser son téléphone|Using a smartphone=Déverrouiller l'écran|To unlock the screen;Enregistrer un contact|To save a contact;Envoyer un SMS|To send a text message;Lire un message|To read a message;Joindre une photo|To attach a photo;Télécharger un document|To download a document;Ouvrir un fichier PDF|To open a PDF file;Partager sa position|To share one's location;Se connecter au Wi-Fi|To connect to Wi-Fi;Mettre à jour une application|To update an application@Faire des démarches en ligne|Completing online procedures=Créer une adresse électronique|To create an email address;Ouvrir sa boîte mail|To open an inbox;Envoyer un courriel|To send an email;Remplir un formulaire en ligne|To complete an online form;Créer un mot de passe|To create a password;Joindre un document|To attach a document;Vérifier une confirmation|To check a confirmation;Télécharger un reçu|To download a receipt;Retrouver un fichier|To find a file;Demander de l'aide en ligne|To request help online@Se protéger|Staying safe=Un faux message|A fake message;Une tentative d'arnaque|A scam attempt;Un lien suspect|A suspicious link;Un code confidentiel|A confidential code;La vérification en deux étapes|Two-step verification;La sauvegarde des données|Data backup;La confidentialité|Privacy;Bloquer un numéro|To block a number;Signaler un abus|To report abuse;Ne pas partager son code|Do not share your code",
+"m_entre#Gestion d'une petite activité|Managing a small business|Topitagol golle toko#Organiser son activité|Organising a business=Un fonds de départ|Start-up capital;Un fournisseur|A supplier;Un client|A customer;Une commande|An order;Un stock|Stock;Une livraison|A delivery;Un cahier de comptes|An account book;Une recette|Revenue;Une dépense|An expense;Une échéance|A due date@Calculer les résultats|Calculating results=Le chiffre d'affaires|Turnover;Le coût d'achat|Purchase cost;Le coût de transport|Transport cost;Le prix de vente|Selling price;La marge|The margin;Le bénéfice net|Net profit;La perte|A loss;Le crédit accordé|Credit granted;La dette à rembourser|Debt to repay;Le bilan de la journée|Daily balance@Bien gérer et progresser|Managing and improving=Enregistrer chaque vente|To record every sale;Vérifier le stock|To check stock;Séparer l'argent personnel|To separate personal money;Établir un budget|To prepare a budget;Garder les reçus|To keep receipts;Comparer les fournisseurs|To compare suppliers;Prévoir les achats|To plan purchases;Fidéliser les clients|To retain customers;Éviter le surendettement|To avoid over-indebtedness;Développer son activité|To grow a business"
+
+];
+var MOD={},MODS=["m_greet","m_nums","m_family","m_health","m_food","m_market","m_time","m_places","m_actions","m_questions","m_work","m_agri","m_transport","m_phone","m_admin","m_citizen","m_urgence","m_readwrite","m_text","m_calc","m_prof","m_digital","m_entre"];
+
+var ADULT_GUIDES={
+m_readwrite:{
+desc:["Lire des documents utiles, construire des phrases correctes et rédiger des écrits utiles au quotidien.","Read useful documents, build correct sentences and write for everyday situations.","Jannga ɗerewol kuutorɗe, waɗa konngol moƴƴol."],
+challenge:["Vous recevez un formulaire d'inscription. Repérez les rubriques à remplir, puis rédigez une phrase pour demander de l'aide si une rubrique n'est pas claire.","You receive a registration form. Identify the fields to complete, then write a sentence asking for help if a field is unclear.","A heɓii ɗerewol winnditagol. Ƴeewto nokkuuji ɗi maa hebbin, ɗaɓɓu ballal so ɗum faamataa."],
+task:["Écrivez une demande polie en précisant votre nom, l'objet de la demande et la date.","Write a polite request stating your name, the purpose and the date.","Winndu ɗaɓɓannde, waɗa innde maa, ko ɗaɓɓataa e ñalngu."],
+model:["Madame, Monsieur, je souhaite obtenir des renseignements sur mon inscription. Je vous remercie de bien vouloir m'aider. Fait à Garoua, le … Signature : …","Dear Sir or Madam, I would like information about my registration. Thank you for your assistance. Garoua, date … Signature: …","Joom ɗerewol, mi yiɗi heɓde humpito baɗte winnditagol am. Mi yettii on ballal mon. Garoua, ñalngu …"]
+},
+m_text:{
+desc:["Comprendre un texte, retrouver les informations importantes et distinguer les faits des opinions.","Understand a text, identify key information and distinguish facts from opinions.","Faamde binndanɗe, yiytude humpito mawɗo, seerndude goonga e miijo."],
+challenge:["Lisez cet avis : « La réunion des habitants aura lieu vendredi à 15 h à la mairie. Chaque participant doit apporter sa pièce d'identité. »","Read this notice: “The residents' meeting will take place on Friday at 3 p.m. at the town hall. Each participant must bring an identity document.”","Janngu tinndinoore: « Jokkondiral jeyaaɓe wuro waɗetee e Aljuma waktu 3 e mairii. »"],
+task:["Quel événement est annoncé ? Quand et où aura-t-il lieu ? Quel document faut-il apporter ?","What event is announced? When and where will it take place? What document should be brought?","Hol ko humpitinaa? Hol ñalngu e hol nokku? Hol takarda addetee?"],
+model:["Une réunion des habitants est annoncée. Elle aura lieu vendredi à 15 h, à la mairie. Il faut apporter une pièce d'identité.","A residents' meeting is announced. It will take place on Friday at 3 p.m. at the town hall. Bring an identity document.","Jokkondiral jeyaaɓe wuro humpitinaama. Ɗum waɗetee e Aljuma waktu 3 e mairii. Addu takarda innde maa."]
+},
+m_calc:{
+desc:["Utiliser les nombres pour gérer les achats, la monnaie, les dépenses, les mesures et le budget.","Use numbers to manage purchases, change, expenses, measurements and budgets.","Kuutor limle ngam soodde, yoɓde, teeltagol ceede e kuutorgal."],
+challenge:["Vous achetez 3 sacs de riz à 18 000 FCFA chacun et payez avec 60 000 FCFA.","You buy 3 bags of rice at 18,000 CFA francs each and pay with 60,000 CFA francs.","A soodii saco 3 ceebuuji, kala 18 000 FCFA. A yoɓii 60 000 FCFA."],
+task:["Calculez le prix total, puis la monnaie à recevoir. Écrivez les deux opérations.","Calculate the total price and the change to receive. Write both operations.","Hesɗitin njobdi fof, rewti ceede ɗe maa heɓa."],
+model:["3 × 18 000 = 54 000 FCFA. Monnaie : 60 000 − 54 000 = 6 000 FCFA.","3 × 18,000 = 54,000 CFA francs. Change: 60,000 − 54,000 = 6,000 CFA francs.","3 × 18 000 = 54 000 FCFA. Ceede ɗe maa heɓa: 6 000 FCFA."]
+},
+m_prof:{
+desc:["Préparer une candidature, présenter ses compétences et comprendre les consignes professionnelles.","Prepare a job application, present your skills and understand workplace instructions.","Hebbin ɗaɓɓannde golle, hollu ganndal maa, faamu tinndinooje golle."],
+challenge:["Une entreprise recherche un magasinier sachant lire, écrire et tenir un cahier de stock. Vous souhaitez postuler.","A company is looking for a storekeeper who can read, write and keep stock records. You want to apply.","Golleere ina ɗaɓɓa jeyɗo suudu jawdi mo waawi janngude, winndude e reende deftere jawdi."],
+task:["Rédigez quatre phrases : présentez-vous, indiquez votre expérience, citez deux compétences et demandez un entretien.","Write four sentences: introduce yourself, state your experience, mention two skills and request an interview.","Winndu konngol nay: hollu hoore maa, humpit golle maa, limtu ganndal ɗiɗi, ɗaɓɓu yeewtere."],
+model:["Je m'appelle … J'ai une expérience dans la vente. Je sais lire, écrire et tenir un registre. Je souhaite rencontrer le responsable pour un entretien.","My name is … I have experience in sales. I can read, write and keep records. I would like to meet the manager for an interview.","Innde am … Mi jogii ɗowtorde e yeeyde. Mi waawi janngude, winndude e reende deftere."]
+},
+m_digital:{
+desc:["Lire et envoyer des messages, utiliser les services numériques et protéger ses informations personnelles.","Read and send messages, use digital services and protect personal information.","Janngu e neldu ɓatakuuji, kuutoro dijitaal, reenu humpito maa."],
+challenge:["Vous recevez un SMS : « Votre compte sera bloqué. Cliquez sur ce lien et envoyez votre code secret. »","You receive a text message: “Your account will be blocked. Click this link and send your secret code.”","A heɓii SMS wi'ude: « Kont maa uddittee. Dobo e jokkol, neldu kodde sirru maa. »"],
+task:["Expliquez pourquoi ce message est suspect et donnez trois précautions à prendre.","Explain why this message is suspicious and give three precautions to take.","Ɓeydu hol ko SMS oo boni, hollu kisal tati ɗi maa waɗa."],
+model:["Le message est suspect car il exige un code secret. Ne cliquez pas, ne communiquez aucun code et contactez directement le service officiel.","The message is suspicious because it asks for a secret code. Do not click, do not share any code and contact the official service directly.","SMS oo ina boni sabu ina ɗaɓɓa kodde sirru. Hoto dobo, hoto neldu kodde, noddu golle laamu."]
+},
+m_entre:{
+desc:["Organiser une petite activité, suivre les ventes et les dépenses, gérer le stock et calculer le bénéfice.","Organise a small business, track sales and expenses, manage stock and calculate profit.","Feewnude golle toko, rewindo yeeyde e ceede, reende jawdi e hesɗitinde njoddi."],
+challenge:["Vous achetez des marchandises pour 45 000 FCFA et payez 5 000 FCFA de transport. Vous revendez le tout pour 62 000 FCFA.","You buy goods for 45,000 CFA francs and pay 5,000 CFA francs for transport. You sell everything for 62,000 CFA francs.","A soodii jawdi 45 000 FCFA, a yoɓii 5 000 FCFA laawol. A yeeyii fof 62 000 FCFA."],
+task:["Calculez le coût total, puis le bénéfice avant les autres dépenses. Expliquez pourquoi il faut noter chaque opération.","Calculate the total cost, then the profit before other expenses. Explain why every transaction should be recorded.","Hesɗitin njobdi fof, rewti njoddi hade ceede goɗɗe. Ɓeydu hol ko waɗi winndude kala golle."],
+model:["Coût total : 45 000 + 5 000 = 50 000 FCFA. Bénéfice : 62 000 − 50 000 = 12 000 FCFA. Le cahier de comptes permet de vérifier les entrées et les sorties.","Total cost: 45,000 + 5,000 = 50,000 CFA francs. Profit: 62,000 − 50,000 = 12,000 CFA francs. An account book tracks income and expenses.","Njobdi fof: 50 000 FCFA. Njoddi: 62 000 − 50 000 = 12 000 FCFA. Deftere ceede ina walla ƴeewtaade naatɗe e yaltuɗe."]
+}
+};
+function adultGuideCard(m){
+ var g=ADULT_GUIDES[m];if(!g)return "";
+ var i=IDX[ui]||0;
+ return '<div class="card"><h3>🎯 '+(ui==="en"?"Learning objective":ui==="ff"?"Darnde janngugol":"Objectif d’apprentissage")+'</h3><p>'+g.desc[i]+'</p><details><summary><b>📝 '+(ui==="en"?"Real-life challenge":ui==="ff"?"Ɗaɓɓitannde e nguurndam":"Défi de la vie réelle")+'</b></summary><p>'+g.challenge[i]+'</p><p><b>'+(ui==="en"?"Your task:":ui==="ff"?"Golle maa:":"À vous de faire :")+'</b> '+g.task[i]+'</p><textarea rows="4" style="width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit" placeholder="'+(ui==="en"?"Write your answer here…":ui==="ff"?"Winndu jaabawol maa ɗoo…":"Rédigez votre réponse ici…")+'"></textarea><details><summary><b>'+(ui==="en"?"Show a model answer":ui==="ff"?"Hollu jaabawol":"Voir un exemple de correction")+'</b></summary><p>'+g.model[i]+'</p></details></details></div>';
+}
+
+DATA.forEach(function(s){var p=s.split("#"),S=p[2].split("@").map(function(b){var c=b.split("=");return {n:c[0].split("|"),it:c[1].split(";").map(function(x){var a=x.split("|");return [a[0],a[1]||"",a[2]||""]})}});MOD[p[0]]={n:p[1].split("|"),S:S,it:[].concat.apply([],S.map(function(z){return z.it}))}});
+var NI=NUMS.fr.map(function(x,i){return [x,NUMS.en[i],NUMS.ff[i]]});
+MOD.m_nums={n:["Nombres de 1 à 10","Numbers 1 to 10","Limle 1 haa 10"],S:[{n:["1 à 5","1 to 5"],it:NI.slice(0,5)},{n:["6 à 10","6 to 10"],it:NI.slice(5)}],it:NI};
+var UI2={fr:{quiz:"Quiz",quizAll:"Quiz de tout le module",qAll:"Quiz général (tous les modules)",next:"Suivant",score:"Score",again:"Recommencer",wotd:"Mot du jour",prog:"Progression",todo:"à compléter",pick:"Que signifie ce mot ?"},en:{quiz:"Quiz",quizAll:"Quiz of the whole module",qAll:"General quiz (all modules)",next:"Next",score:"Score",again:"Try again",wotd:"Word of the day",prog:"Progress",todo:"to be completed",pick:"What does this word mean?"}};
+UI2.fr.pick2="Quel est le mot ?";UI2.en.pick2="Which word is it?";
+function u2(k){return (UI2[ui]||UI2.fr)[k]}
+function mname(m){return MOD[m].n[IDX[ui]]||MOD[m].n[0]}
+function allItems(m){return m==="all"?[].concat.apply([],MODS.map(function(k){return MOD[k].it})):MOD[m].it}
+function usable(m,s){var l=IDX[profile.learn],A=s===undefined?allItems(m):MOD[m].S[s].it;return A.filter(function(x){return x[l]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+var Q=null;
+var regStep=1,PEND=null,LS=null;
+function qUse(m,s){var r=profile.learn==="fr"?1:0;return usable(m,s).filter(function(x){return x[r]})}
+function tm(s){return t("time")+" "+Math.max(1,Math.ceil(s/60))+" "+t("min")}
+function kl(){return Q.kind==="quiz"?(Q.sub===undefined?u2("quiz"):t("quizL")):t(Q.kind)}
+function opts(pool,it,k,n){var l=IDX[profile.learn],o=[it[k]];shuf(pool).forEach(function(x){if(o.length<n&&x[k]&&o.indexOf(x[k])<0&&x[l]!==it[l])o.push(x[k])});return shuf(o)}
+function qMk(it,mode,pool,n){var l=IDX[profile.learn],r=profile.learn==="fr"?1:0,z={w:it[l],mn:it[r],mode:mode,ear:mode==="ear"||mode==="eartype"};
+ if(mode==="mean"||mode==="ear"){z.a=z.mn;z.ch=opts(pool,it,r,n)}else if(mode==="word"){z.a=z.w;z.ch=opts(pool,it,l,n)}else{z.a=z.w;z.ch=null}
+ z.tm=z.ch?30:60;return z}
+function start(kind,lv,m,s,P){Q={kind:kind,lv:lv,m:m,sub:s,P:P,i:0,s:0,log:[],a:null};view="quiz";render();window.scrollTo(0,0)}
+function qStart(m,s){if(usable(m,s).length<4)return;PEND={m:m,s:s};view="lvl";render();window.scrollTo(0,0)}
+function qGo(lv){var pool=qUse(PEND.m,PEND.s),n=lv===2?6:4;if(pool.length<n)return;var md=lv===0?"mean":(lv===1||profile.learn==="ff"?"word":"ear");start("quiz",lv,PEND.m,PEND.s,shuf(pool).slice(0,lv===0?8:10).map(function(it){return qMk(it,md,pool,n)}))}
+function exStart(kind){var pool=qUse(LS.m,LS.si);if(pool.length<3)return;start(kind,0,LS.m,LS.si,shuf(pool).slice(0,6).map(function(it,i){return qMk(it,kind==="ex1"?(i%2?"ear":"mean"):(i%2?"eartype":"type"),pool,3)}))}
+function qAns(k){if(Q.a!==null)return;var z=Q.P[Q.i],ok=z.ch[k]===z.a;Q.a=k;if(ok)Q.s++;Q.log.push({q:z,ya:z.ch[k],ok:ok});render()}
+function qType(){if(Q.a!==null)return;var z=Q.P[Q.i],v=document.getElementById("ta").value,ok=slug(v)===slug(z.a);Q.a=v||" ";Q.ya=v;Q.ok=ok;if(ok)Q.s++;Q.log.push({q:z,ya:v,ok:ok});render()}
+function qNext(){Q.i++;Q.a=null;if(Q.i>=Q.P.length)finishQ();render()}
+function finishQ(){var pc=Math.round(100*Q.s/Q.P.length),k=Q.kind==="quiz"?"quiz":Q.kind;
+ if(Q.sub!==undefined){var le=profile.les=profile.les||{},o=le[Q.m+":"+Q.sub]=le[Q.m+":"+Q.sub]||{};if(o[k]===undefined||pc>o[k])o[k]=pc}
+ else{var sc=profile.sc=profile.sc||{},b=sc[Q.m]=sc[Q.m]||[0,0,0];if(pc>b[Q.lv])b[Q.lv]=pc}
+ save(KEY,profile)}
+function sayQ(a){if(!window.speechSynthesis)return;speechSynthesis.cancel();a.forEach(function(x){if(!x[0])return;var s=new SpeechSynthesisUtterance(x[0]);s.lang=SPK[x[1]];s.rate=slow?0.65:0.95;speechSynthesis.speak(s)})}
+function readQ(){var z=Q.P[Q.i],L=profile.learn,ML=L==="fr"?"en":"fr",a;
+ if(z.mode==="mean"||z.mode==="ear")a=[[z.w,L]].concat(z.ch.map(function(o){return[o,ML]}));
+ else if(z.mode==="word")a=[[z.mn,ML]].concat(z.ch.map(function(o){return[o,L]}));
+ else if(z.mode==="type")a=[[z.mn,ML]];else a=[[z.w,L]];
+ sayQ(a)}
+function readLesson(){var L=profile.learn,ML=L==="fr"?"en":"fr",r=L==="fr"?1:0,a=[];MOD[LS.m].S[LS.si].it.forEach(function(it){if(it[IDX[L]]){a.push([it[IDX[L]],L]);a.push([it[r],ML])}});sayQ(a)}
+function openLesson(m,si){LS={m:m,si:si};if(profile){profile.done=profile.done||{};profile.done[m]=true;save(KEY,profile)}view="lesson";render();window.scrollTo(0,0)}
+function toLesson(){view="lesson";render();window.scrollTo(0,0)}
+function pickLang(l){profile.learn=l;ui=l;save(UIKEY,l);save(KEY,profile);view="home";render();window.scrollTo(0,0)}
+function lvBest(m){var b=((profile.sc||{})[m])||[];for(var i=2;i>=0;i--)if(b[i]>=70)return i;return -1}
+function lvTxt(m){var b=lvBest(m);return b<0?"":" · "+t("lv"+b)}
+function modBtn(m,d){return '<button class="mc" onclick="go(\''+m+'\')"><span class="ic">'+(ICO[m]||"📘")+'</span><span>'+(d[m]?'✓ ':'')+mname(m)+'</span><small>'+MOD[m].it.length+lvTxt(m)+'</small></button>'}
+function homeMods(d){var P=(profile.pref||[]).filter(function(m){return MOD[m]}),G=MODS.filter(function(m){return P.indexOf(m)<0}),f=function(A){return '<div class="mg">'+A.map(function(m){return modBtn(m,d)}).join('')+'</div>'};return (P.length?'<h3>'+t("forYou")+'</h3>'+f(P)+'<h3>'+t("general")+'</h3>':'')+f(G)}
+function bigChk(){return '<label class="chk"><input type="checkbox" onchange="toggleBig(this.checked)"'+(profile.big?' checked':'')+'> '+t("bigtxt")+'</label>'}
+function toggleBig(b){profile.big=b;save(KEY,profile);render()}
+function progress(){var d=profile.done||{},n=0,K=MODS.concat("alpha");K.forEach(function(k){if(d[k])n++});var p=Math.round(100*n/K.length);return '<div class="mu" style="margin-top:8px">'+u2("prog")+' : '+p+' %</div><div style="height:8px;background:var(--bd);border-radius:4px"><div style="height:8px;width:'+p+'%;background:var(--ac);border-radius:4px"></div></div>'}
+function wotd(){var P=usable("all");if(!P.length)return "";var l=IDX[profile.learn],r=l===0?1:0,it=P[Math.floor(Date.now()/864e5)%P.length];return '<div class="card"><div class="mu">'+u2("wotd")+'</div><button class="w" onclick="say(\''+q(it[l])+'\',\''+profile.learn+'\')">🔊 <span><b>'+esc(it[l])+'</b><small>'+esc(it[r])+'</small></span></button></div>'}
+var IDX={fr:0,en:1,ff:2},SPK={fr:"fr-FR",en:"en-US",ff:"fr-FR"};
+var ui="fr",view="reg",session=false,errs={},vals={},slow=false,armed=false;
+var KEY="alpha_profile_v2",UIKEY="alpha_ui_v2";
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return String(h)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function q(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+var profile=load(KEY),u=load(UIKEY);if(u&&T[u])ui=u;if(profile)view="login";if(profile&&profile.age>=65)slow=true;
+function t(k){var v=T[ui][k];return v!==undefined?v:T.fr[k]}
+function sayTTS(txt,l){
+ if(!window.speechSynthesis||!txt)return;
+ var s=new SpeechSynthesisUtterance(txt);s.lang=SPK[l];s.rate=slow?0.65:0.95;
+ speechSynthesis.cancel();speechSynthesis.speak(s);
+}
+function slug(w){return String(w).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ɓ/g,"b").replace(/ɗ/g,"d").replace(/ŋ/g,"ng").replace(/ɲ/g,"ny").replace(/ƴ/g,"y").replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")}
+function say(txt,l){if(!txt)return;var done=false,fb=function(){if(!done){done=true;sayTTS(txt,l)}};try{var a=new Audio("audio/"+l+"/"+slug(txt)+".mp3");a.onerror=fb;var p=a.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}
+var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#2e7d32"/><circle cx="60" cy="36" r="11" fill="#f9a825"/><path d="M22 52c14-6 28-6 38 2 10-8 24-8 38-2v36c-14-6-28-6-38 2-10-8-24-8-38-2z" fill="#fff"/><path d="M60 54v36" stroke="#2e7d32" stroke-width="3"/><path d="M32 64h20M32 74h20M68 64h20M68 74h20" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/></svg>';
+var LOGOURL='url("data:image/svg+xml,'+encodeURIComponent(LOGO)+'")';
+var ICO={m_greet:"👋",m_nums:"🔢",m_family:"👨‍👩‍👧",m_body:"🧍",m_health:"🩺",m_food:"🍲",m_market:"🛒",m_time:"🕒",m_colors:"🎨",m_places:"🏘️",m_nature:"🌳",m_animals:"🐄",m_actions:"🏃",m_questions:"❓",m_work:"🧰",m_agri:"🌾",m_transport:"🚌",m_phone:"📱",m_admin:"📄",m_citizen:"🤝",m_urgence:"🚨"};
+function hdr(){return '<div class="brand">'+LOGO+'<h1>'+t("title")+'</h1></div>'}
+function langBar(){return '<div class="langs">'+LANGS.map(function(l){return '<button class="'+(l[0]===ui?'on':'')+'" onclick="setUi(\''+l[0]+'\')">'+l[1]+'</button>'}).join('')+'</div>'}
+function setUi(l){readForm();ui=l;save(UIKEY,l);render()}
+function readForm(){["name","birth","sex","phone","learn","pin","pin2"].forEach(function(id){var e=document.getElementById(id);if(e)vals[id]=e.value})}
+function E(k){return '<div class="err">'+(errs[k]?esc(errs[k]):'')+'</div>'}
+function back(){return '<button class="sec" onclick="go(\'home\')">'+t("back")+'</button>'}
+function voiceBar(L){
+ var h='<label class="chk"><input type="checkbox" onchange="slow=this.checked"'+(slow?' checked':'')+'> '+t("slow")+'</label><div class="mu">'+t("tap")+'</div>';
+ if(!window.speechSynthesis)h+='<div class="err">'+t("noVoice")+'</div>';
+ if(L==="ff")h+='<div class="mu">'+t("ffNote")+'</div>';
+ return h;
+}
+function render(){
+ var a=document.getElementById("app");document.documentElement.lang=ui;document.body.className=(profile&&profile.big)?"big":"";
+ var h="";document.body.style.setProperty("--logo",LOGOURL);
+ if(!session&&view!=="reg"&&view!=="login")view=profile?"login":"reg";if(view!=="home")h=hdr();
+ if(view==="reg"){
+  var st=regStep;
+  h+='<div class="card"><h2>'+t("reg")+'</h2><div class="mu">'+t("step")+' '+st+' '+t("of")+' 4 — '+t("s"+st)+'</div><div style="height:8px;background:var(--bd);border-radius:4px;margin:8px 0"><div style="height:8px;width:'+(st*25)+'%;background:var(--ac);border-radius:4px"></div></div>';
+  if(st===1){h+='<div class="mu">'+t("regInfo")+'</div>'
+  +'<label>'+t("name")+'</label><input id="name" autocomplete="name" value="'+esc(vals.name||"")+'">'+E("name")
+  +'<label>'+t("sex")+'</label><select id="sex"><option value="">'+t("none")+'</option><option value="m"'+(vals.sex==="m"?" selected":"")+'>'+t("m")+'</option><option value="f"'+(vals.sex==="f"?" selected":"")+'>'+t("f")+'</option></select>'
+  +'<label>'+t("phone")+'</label><input id="phone" type="tel" inputmode="tel" placeholder="+237 6 70 12 34 56" value="'+esc(vals.phone||"")+'">'+E("phone")
+  }
+  else if(st===2){h+='<div class="mu">'+t("minNote")+'</div><label>'+t("birth")+'</label><input id="birth" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="JJ/MM/AAAA" oninput="fmtBirth(this)" value="'+esc(vals.birth||"")+'"><div class="mu">'+t("birthHint")+'</div>'+E("birth")}
+  else if(st===3){h+='<div class="card" style="margin:8px 0">'+t("secInfo")+'</div><label class="chk"><input type="checkbox" id="ack" onchange="vals.ack=this.checked"'+(vals.ack?' checked':'')+'> '+t("secOk")+'</label>'+E("ack")
+  +'<label>'+t("pin")+'</label><input id="pin" type="password" maxlength="8" autocapitalize="off" autocorrect="off" autocomplete="off" value="'+esc(vals.pin||"")+'"><div class="mu">'+t("pinRule")+'</div>'+E("pin")
+  +'<label>'+t("pin2")+'</label><input id="pin2" type="password" maxlength="8" autocapitalize="off" autocorrect="off" autocomplete="off" value="'+esc(vals.pin2||"")+'">'+E("pin2")}
+  else{h+='<div class="mu">'+t("prefInfo")+'</div><label class="chk"><input type="checkbox" id="allp" onchange="allPref(this.checked)"'+((vals.prefs||[]).length===MODS.length?' checked':'')+'> <b>'+t("selAll")+'</b></label>'+MODS.map(function(m){return '<label class="chk"><input type="checkbox" onchange="togPref(\''+m+'\')"'+((vals.prefs||[]).indexOf(m)>=0?' checked':'')+'> '+esc(mname(m))+'</label>'}).join('')+E("pref")}
+  h+='<button onclick="nextReg()">'+(st<4?t("cont"):t("submit"))+'</button>'+(st>1?'<button class="sec" onclick="prevReg()">'+t("prev")+'</button>':'')+'</div>';
+ 
+}else if(view==="login"){
+  h+='<div class="card"><h2>'+t("login")+'</h2><div>'+t("welcome")+', <b>'+esc(profile.name)+'</b></div><label>'+t("pinL")+'</label><input id="lpin" type="password" maxlength="8" autocapitalize="off" autocorrect="off" autocomplete="off">'+E("lpin")+'<button onclick="doLogin()">'+t("enter")+'</button></div>';
+ }else if(view==="home"){
+  var d=profile.done||{};
+  h+='<div class="hero">'+LOGO+'<div><div class="hi">'+t("hello")+',</div><b>'+esc(profile.name)+'</b></div></div>'
+  +'<div class="card">'+progress()+bigChk()+'<div class="mu">'+t("offline")+'</div></div>'+wotd()
+  +'<button class="alp" onclick="go(\'alpha\')">🔤 '+(d.alpha?'✓ ':'')+t("alpha")+'</button><h2>'+t("modules")+'</h2>'
+  +homeMods(d)+'<button class="sec" onclick="qStart(\'all\')">'+u2("qAll")+'</button>'
+  +'<div class="two"><button class="sec" onclick="go(\'lang\')">🌍 '+t("chLang")+'</button><button class="sec" onclick="go(\'prof\')">'+t("profile")+'</button></div><button class="sec" onclick="logout()">'+t("logout")+'</button>';
+ 
+}else if(view==="alpha"){
+  var L=profile.learn,A=ALPHA[L];
+  h+='<div class="card"><h2>'+t("alpha")+' — '+LANGS[IDX[L]][1]+'</h2>'+voiceBar(L)+(L==="ff"?'<div class="mu">'+t("extra")+'</div>':'')+'<div class="grid" style="margin-top:10px">'
+  +A.L.map(function(c,i){var x=A.X[i]||"";return '<button onclick="say(\''+q(x||c)+'\',\''+L+'\')"><b>'+esc(c.toUpperCase()===c?c:(L==="en"?c:c.toUpperCase()+" "+c))+'</b><small>'+esc(x)+'</small></button>'}).join('')+'</div></div>'+back();
+ }else if(MOD[view]){
+  var M=MOD[view];
+  h+='<div class="card"><h2>'+(ICO[view]||"")+' '+mname(view)+' ('+M.it.length+')'+lvTxt(view)+'</h2><div class="mu">'+t("lessons")+'</div>'
+  +(ADULT_GUIDES[view]?adultGuideCard(view):"")
+  +M.S.map(function(S,si){var sn=S.n[IDX[ui]]||S.n[0]||"",st=(profile.les||{})[view+":"+si]||{};return '<button class="sec" onclick="openLesson(\''+view+'\','+si+')">'+(st.ex1!==undefined&&st.quiz!==undefined&&st.ex2!==undefined?'✓ ':'')+t("lesson")+' '+(si+1)+(sn?' · '+esc(sn):'')+' ('+S.it.length+')</button>'}).join('')
+  +(usable(view).length>=4?'<button onclick="qStart(\''+view+'\')">'+u2("quizAll")+'</button>':'')+'</div>'+back();
+}else if(view==="lesson"){
+  var S4=MOD[LS.m].S[LS.si],L4=profile.learn,l4=IDX[L4],r4=l4===0?1:0,ML4=L4==="fr"?"en":"fr",st4=(profile.les||{})[LS.m+":"+LS.si]||{},p4=qUse(LS.m,LS.si),n4=Math.min(6,p4.length);
+  function stp(k,lbl,sec,act){return '<button class="'+(k==="quiz"?'':'sec')+'" onclick="'+act+'">'+lbl+' — ⏱ '+tm(sec)+(st4[k]!==undefined?' · ✓ '+st4[k]+' %':'')+'</button>'}
+  h+='<div class="card"><h2>'+t("lesson")+' '+(LS.si+1)+' · '+esc(S4.n[IDX[ui]]||S4.n[0]||mname(LS.m))+'</h2><div class="mu">'+t("course")+'</div>'+voiceBar(L4)
+  +'<button class="sec" onclick="readLesson()">🔊 '+t("readAll")+'</button>'
+  +S4.it.map(function(it){var w=it[l4]||"";return '<button class="w" onclick="say(\''+q(w||it[0])+'\',\''+(w?L4:'fr')+'\')">🔊 <span><b>'+(w?esc(w):'—')+'</b><small>'+esc(it[r4])+(w?'':' · '+u2("todo"))+'</small></span></button>'}).join('')+'</div>'
+  +(p4.length>=3?'<div class="card"><h2>'+t("lessons")+'</h2>'+stp("ex1","1 · "+t("ex1"),n4*30,"exStart(\'ex1\')")+(p4.length>=4?stp("quiz","2 · "+t("quizL"),8*30,"qStart(LS.m,LS.si)"):'')+stp("ex2","3 · "+t("ex2"),n4*60,"exStart(\'ex2\')")+'</div>':'<div class="err">'+t("needWords")+'</div>')
+  +'<button class="sec" onclick="go(\''+LS.m+'\')">'+t("back")+'</button>';
+}else if(view==="lang"){
+  h+='<div class="card"><h2>'+t("chooseLang")+'</h2><div class="mu">'+t("langInfo")+'</div>'+LANGS.map(function(l){return '<button class="'+(profile.learn===l[0]?'':'sec')+'" onclick="pickLang(\''+l[0]+'\')">'+l[1]+'</button>'}).join('')+'</div>'+back();
+}else if(view==="lvl"){
+  var pl=qUse(PEND.m,PEND.s).length,bs=PEND.s===undefined?((profile.sc||{})[PEND.m]||[]):[];
+  h+='<div class="card"><h2>'+t("chooseLvl")+'</h2>'+[0,1,2].map(function(i){return (pl>=(i===2?6:4))?'<button class="'+(i?'sec':'')+'" onclick="qGo('+i+')">'+t("lv"+i)+(bs[i]?' · '+bs[i]+' %':'')+'<br><small>'+t("lvd"+i)+' · ⏱ '+tm((i?10:8)*30)+'</small></button>':''}).join('')+'</div>'+(PEND.s!==undefined?'<button class="sec" onclick="toLesson()">'+t("back")+'</button>':back());
+}else if(view==="quiz"){
+  var L3=profile.learn;
+  if(Q.i>=Q.P.length){
+   var pc=Math.round(100*Q.s/Q.P.length);
+   h+='<div class="card"><h2>'+kl()+' — '+u2("score")+' : '+Q.s+' / '+Q.P.length+' ('+pc+' %)</h2>'+(Q.kind==="quiz"&&Q.sub===undefined?'<div>'+t(pc>=70?"passed":"notyet")+'</div>':'')
+   +'<h3>'+t("corr")+'</h3>'+Q.log.map(function(e){var z=e.q;return '<button class="w" onclick="say(\''+q(z.w)+'\',\''+L3+'\')">🔊 <span>'+(e.ok?'✓ ':'✗ ')+'<b>'+esc(z.w)+'</b><small>'+esc(z.mn)+(e.ok?'':' · '+t("youAns")+' : '+esc(e.ya||"—"))+'</small></span></button>'}).join('')
+   +'<button onclick="'+(Q.kind==="quiz"?'qGo('+Q.lv+')':'exStart(\''+Q.kind+'\')')+'">'+u2("again")+'</button></div>'+(Q.sub!==undefined?'<button class="sec" onclick="toLesson()">'+t("toLesson")+'</button>':back());
+  }else{
+   var z=Q.P[Q.i],done=Q.a!==null,ty=!z.ch,rv=z.mode==="word",ea=z.ear;
+   var pr=(ea||z.mode==="mean")?'<button onclick="say(\''+q(z.w)+'\',\''+L3+'\')">🔊 '+(ea?t("listen"):esc(z.w))+'</button>':'<div style="font-size:24px;font-weight:700;margin:12px 0">'+esc(z.mn)+'</div>';
+   h+='<div class="card"><div class="mu">'+kl()+' · '+(Q.i+1)+' / '+Q.P.length+' · ⏱ '+t("rec")+' : '+z.tm+' s</div><div class="mu">'+(ty?t("typeQ"):u2(rv?"pick2":"pick"))+'</div>'+pr
+   +'<button class="sec" onclick="readQ()">🔊 '+t("readQ")+'</button>'+(window.speechSynthesis?'':'<div class="err">'+t("noVoice")+'</div>');
+   if(ty){h+='<input id="ta" autocomplete="off" autocapitalize="off" autocorrect="off"'+(done?' disabled value="'+esc(Q.ya)+'"':'')+'>'+(done?'<div style="margin-top:8px">'+(Q.ok?'✓ '+t("good"):'✗ '+t("wrong")+' <b>'+esc(z.a)+'</b>')+'</div>':'<button onclick="qType()">'+t("validate")+'</button>')}
+   else h+=z.ch.map(function(o,k){var good=done&&o===z.a;return '<button class="'+(good?'':'sec')+'" onclick="qAns('+k+')">'+(good?'✓ ':(Q.a===k?'✗ ':''))+esc(o)+'</button>'}).join('');
+   h+=(done?'<button onclick="qNext()">'+u2("next")+'</button>':'')+'</div>'+back();
+  }
+ 
+}else if(view==="prof"){
+  h+='<div class="card"><h2>'+t("profile")+'</h2><div class="row"><span>'+t("name")+'</span><b>'+esc(profile.name)+'</b></div><div class="row"><span>'+t("age")+'</span><b>'+esc(profile.age)+'</b></div><div class="row"><span>'+t("phone")+'</span><b>'+esc(profile.phone)+'</b></div><div class="row"><span>'+t("learn")+'</span><b>'+esc(LANGS[IDX[profile.learn]][1])+'</b></div></div>'+back()+'<button id="rb" class="sec" onclick="resetP()">'+t("reset")+'</button>';
+ }
+ a.innerHTML=h;
+}
+function go(v){
+ view=v;
+ if(profile&&(v==="alpha"||MODS.indexOf(v)>=0)){profile.done=profile.done||{};profile.done[v]=true;save(KEY,profile)}
+ render();window.scrollTo(0,0);
+}
+function normBirth(v){v=String(v||"").trim();var m=v.match(/^(\d{4})$/);if(m)return m[1]+"-12-31";m=v.match(/^(\d{1,2})[\s\/\-.](\d{1,2})[\s\/\-.](\d{4})$/);if(m)return chk(+m[3],+m[2],+m[1]);m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?chk(+m[1],+m[2],+m[3]):""}
+function chk(y,mo,d){var x=new Date(y,mo-1,d);if(x.getFullYear()!==y||x.getMonth()!==mo-1||x.getDate()!==d)return "";return y+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2)}
+function fmtBirth(e){var d=e.value.replace(/\D/g,"").slice(0,8),o=d.slice(0,2);if(d.length>2)o+="/"+d.slice(2,4);if(d.length>4)o+="/"+d.slice(4);e.value=o;vals.birth=o}
+function pinWeak(p){var l=p.toLowerCase(),sq="01234567890123456789abcdefghijklmnopqrstuvwxyz",qw="azertyuiopqsdfghjklmwxcvbn",i,b;
+ if(/(.)\1{3}/.test(l)||/^(.{1,4})\1+$/.test(l))return true;
+ for(i=0;i+4<=l.length;i++){b=l.substr(i,4);if(sq.indexOf(b)>=0||sq.indexOf(b.split("").reverse().join(""))>=0||qw.indexOf(b)>=0)return true}
+ return ["motdepasse","password","bonjour","admin","abc123","123abc","qwerty","1q2w3e","a1b2c3","pass123","passe123"].indexOf(l)>=0}
+function ageOf(s){var d=new Date(s);if(isNaN(d))return NaN;var n=new Date(),a=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a}
+function togPref(m){var a=vals.prefs=vals.prefs||[],i=a.indexOf(m);if(i<0)a.push(m);else a.splice(i,1);var e=document.getElementById("allp");if(e)e.checked=a.length===MODS.length}
+function allPref(on){vals.prefs=on?MODS.slice():[];render()}
+function prevReg(){readForm();errs={};regStep--;render()}
+function nextReg(){
+ readForm();errs={};var v=vals;
+ if(regStep===1){
+  if(!v.name||v.name.trim().length<3||v.name.trim().indexOf(" ")<0)errs.name=t("eReq");
+  var ph=(v.phone||"").replace(/[\s.\-()]/g,"");if(!ph)errs.phone=t("eReq");else if(!/^(\+?237)?[62]\d{8}$/.test(ph))errs.phone=t("ePhone");
+ }else if(regStep===2){
+  var b=normBirth(v.birth),a=b?ageOf(b):NaN;if(isNaN(a)||a<0||a>120)errs.birth=t("eBirth");else if(a<45)errs.birth=t("eMin");
+ }else if(regStep===3){
+  if(!v.ack)errs.ack=t("eSec");
+  if(!/^[a-z0-9]{6,8}$/i.test(v.pin||"")||!/[a-z]/i.test(v.pin)||!/\d/.test(v.pin))errs.pin=t("ePin");else if(pinWeak(v.pin))errs.pin=t("ePinWeak");
+  if(!errs.pin&&v.pin!==v.pin2)errs.pin2=t("ePin2");
+ }else if(!(v.prefs&&v.prefs.length))errs.pref=t("ePref");
+ if(Object.keys(errs).length){render();return}
+ if(regStep<4){regStep++;render();window.scrollTo(0,0);return}
+ var bn=normBirth(v.birth),age=ageOf(bn);
+ profile={name:v.name.trim(),age:age,birth:bn,sex:v.sex||"",phone:(v.phone||"").replace(/[\s.\-()]/g,""),learn:ui,pin:hash(v.pin.toLowerCase()),pref:v.prefs,big:age>=65,done:{},sc:{},date:new Date().toISOString()};
+ save(KEY,profile);if(age>=65)slow=true;vals={};regStep=1;session=true;view="lang";render();window.scrollTo(0,0);
+}
+function doLogin(){
+ var p=document.getElementById("lpin").value;errs={};var lk=load("alpha_lock")||{n:0,until:0};
+ if(Date.now()<lk.until){errs.lpin=t("lock").replace("{n}",Math.ceil((lk.until-Date.now())/60000));render();return}
+ if(hash(p.toLowerCase())===profile.pin){save("alpha_lock",{n:0,until:0});session=true;view="home";render()}
+ else{lk.n=(lk.n||0)+1;if(lk.n>=5)lk={n:0,until:Date.now()+300000};save("alpha_lock",lk);errs.lpin=t("bad");render()}
+}
+function logout(){session=false;view="login";render()}
+function resetP(){
+ if(!armed){armed=true;document.getElementById("rb").textContent=t("confirmReset");return}
+ armed=false;try{localStorage.removeItem(KEY)}catch(e){}profile=null;session=false;regStep=1;vals={};view="reg";render();
+}
+render();
+</script>
+</body>
+</html>
